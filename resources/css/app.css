@@ -1,0 +1,109 @@
+/* Base resets */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji"; color: #0f172a; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; height: auto; }
+
+/* Layout helpers */
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.min-h-screen { min-height: 100vh; }
+.flex-1 { flex: 1 1 auto; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 50; background: #ffffffd9; backdrop-filter: saturate(180%) blur(8px); border-bottom: 1px solid transparent; transition: box-shadow .2s ease, border-color .2s ease, background .2s ease; }
+.site-header.scrolled { background: #fff; border-color: #f1f5f9; box-shadow: 0 10px 30px rgba(2,6,23,.06); }
+.site-header .logo { display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; }
+.site-header .logo img { height: 40px; }
+.site-nav { display: flex; gap: 16px; align-items: center; }
+.site-nav a { padding: 10px 12px; border-radius: 8px; font-weight: 600; color: #0f172a; }
+.site-nav a:hover { background: #f1f5f9; }
+.btn-primary { background: #ec4899; color: white !important; padding: 10px 14px; border-radius: 999px; font-weight: 700; box-shadow: 0 8px 16px rgba(236,72,153,.25); }
+.btn-primary:hover { background: #db2777; }
+.btn-outline { padding: 10px 14px; border-radius: 999px; border: 2px solid #ec4899; color: #ec4899; font-weight: 700; }
+.btn-outline:hover { background: #fff0f6; }
+
+/* Mobile nav */
+.nav-toggle { display: none; width: 40px; height: 40px; border: none; background: transparent; padding: 0; cursor: pointer; }
+.nav-toggle span { display: block; height: 2px; background: #0f172a; margin: 7px 6px; transition: transform .2s ease; }
+
+@media (max-width: 900px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .site-nav { position: fixed; inset: 60px 0 auto 0; background: #fff; padding: 12px 16px; border-bottom: 1px solid #e2e8f0; display: none; flex-direction: column; }
+  .site-nav.open { display: flex; }
+  .nav-toggle { display: inline-flex; flex-direction: column; justify-content: center; }
+}
+
+/* Hero section */
+.hero { position: relative; display: grid; align-items: center; min-height: 78vh; color: #fff; }
+.hero .overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,.6)); }
+.hero .content { position: relative; z-index: 1; padding: 96px 0; }
+.hero h1 { font-size: clamp(32px, 6vw, 64px); line-height: 1.05; margin: 0 0 12px; }
+.hero p { font-size: clamp(16px, 2.2vw, 20px); margin: 0 0 24px; }
+.badges { display:flex; gap:10px; flex-wrap:wrap; margin: 10px 0 24px; }
+.badge { background: #fff; color:#db2777; border:2px solid #fecdd3; padding:6px 10px; border-radius:999px; font-weight:700; font-size: 13px; }
+
+/* Sections */
+.section { padding: 56px 0; }
+.section h2 { font-size: clamp(24px, 3.5vw, 40px); margin: 0 0 16px; }
+.muted { color: #475569; }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { border: 1px solid #ffe4e6; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 8px 20px rgba(236,72,153,.10); }
+.card .body { padding: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 18px; }
+.card p { margin: 0; color: #64748b; }
+
+/* Pricing */
+.price { display:flex; gap:8px; align-items: baseline; margin-top: 10px; }
+.price .amount { color:#db2777; font-weight:800; font-size:18px; }
+.price .unit { color:#64748b; font-size:14px; }
+
+/* Features Grid */
+.features { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.feature { border:1px solid #ffe4e6; background:#fff; border-radius: 16px; padding:16px; display:grid; gap:6px; box-shadow: 0 8px 18px rgba(236,72,153,.08); }
+.feature .icon { width:36px; height:36px; border-radius:8px; background:#fff0f6; display:inline-flex; align-items:center; justify-content:center; color:#db2777; font-weight:900; }
+@media (max-width: 900px) { .features { grid-template-columns: 1fr; } }
+
+/* Testimonials */
+.testimonials { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.testimonial { background:#fff; border:1px solid #ffe4e6; border-radius:16px; padding:16px; box-shadow: 0 8px 18px rgba(236,72,153,.08); }
+.testimonial .author { display:flex; align-items:center; gap:10px; margin-top:12px; color:#475569; font-weight:700; }
+@media (max-width: 900px) { .testimonials { grid-template-columns: 1fr; } }
+
+/* FAQ */
+.faq { display:grid; gap:10px; margin-top: 16px; }
+.faq-item { border:1px solid #ffe4e6; border-radius: 12px; overflow:hidden; background:#fff; }
+.faq-q { width:100%; text-align:left; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 14px; background:#fff; color:#0f172a; border:none; cursor:pointer; font-weight:800; }
+.faq-a { padding:0 14px 14px; color:#475569; display:none; }
+.faq-item.open .faq-a { display:block; }
+
+@media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+
+/* Footer */
+.site-footer { background: linear-gradient(180deg, #0b1220, #120817); color: #cbd5e1; padding: 40px 0 16px; margin-top: 40px; }
+.site-footer h4 { color: #e2e8f0; margin: 0 0 8px; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer .footnote { border-top: 1px solid #1f2937; margin-top: 24px; padding-top: 16px; text-align: center; }
+
+/* Flash */
+.flash { margin: 12px auto; background: #ecfeff; color: #155e75; border: 1px solid #a5f3fc; border-radius: 8px; padding: 10px 12px; max-width: 1120px; }
+
+/* WhatsApp Floating Action Button */
+.fab { position: fixed; right: 16px; bottom: 16px; z-index: 60; }
+.fab a { display:inline-flex; align-items:center; gap:8px; background:#22c55e; color:#fff; padding:12px 16px; border-radius:999px; box-shadow: 0 8px 18px rgba(34,197,94,.35); font-weight:800; }
+.fab a:hover { background:#16a34a; }
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
